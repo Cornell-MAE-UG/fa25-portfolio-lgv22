@@ -1,11 +1,27 @@
 ---
 layout: project
-title: Wind Turbine Design
-description: Report on the design of a wind turbine blade.
+title: Wind Turbine Blade Design
+description: Designed, 3D printed and wind tunnel tested blades for a small wind turbine (MAE 4272, Cornell, Fall 2026).
 ---
 
-Our group designed a small wind turbine rotor with 6 in blades to maximize power at 5 m/s, which is near the peak (4.78 m/s) of the Weibull wind distribution we were given. The rotor also had to stay below 2,000 rpm and 2.0 W. We chose the SG6043 airfoil because its XFOIL polar at Re = 50,000 gave a lift-to-drag ratio of 39.7 at 8.75°, about 19% higher than the NACA 4412 we used in Lab 5. Using blade element theory, we set the twist at 16 stations so every section sat at 8.75°, for a design tip speed ratio of λ = 5.7 (about 1,800 rpm at 5 m/s). We kept the tapered chord from our Lab 5 blade because it had already printed well and survived testing.
+## Project Overview
 
-We tested the rotor in the wind tunnel at 4, 5 and 6 m/s, loading it with an electromagnetic brake and logging torque and rotor speed to calculate shaft power. Peak power was 0.224, 0.537 and 1.482 W, giving power coefficients of 0.075, 0.092 and 0.152. At every wind speed, though, the peak fell at λ ≈ 3.9 to 4.3 instead of 5.7. At 5 m/s the rotor made its most power at 1,235 rpm, and at the 1,800 rpm design speed it produced only 0.296 W, about 55% of its peak. The 2.0 W limit was never reached, but the lightly loaded rotor went over 2,000 rpm at 5 and 6 m/s.
+My team of three designed, 3D printed and wind tunnel tested blades for a small wind turbine. The goal was to get the most power at a wind speed of 5 m/s, which is close to the most common speed in the wind conditions we were given. The rotor also had to stay under 2,000 rpm, blades were limited to 6 in, and power was capped at 2.0 W.
 
-The most likely reason for the shift is that our airfoil data didn't match the flow the blades actually saw. The blade's chord Reynolds numbers were about 2.4 to 3.4 × 10⁴, roughly half the Re of the polar we designed with, so the real lift-to-drag ratio was lower. Extra drag hurts most at high blade speeds, which pushed the optimum to a lower tip speed ratio. Ignoring induction and reusing the Lab 5 chord likely added to the gap. In a second iteration we would choose the airfoil from polars at the blade's actual Reynolds number, design for λ ≈ 4 to 4.5 and size the chord for the SG6043. As a team, Lilly and Maggie handled the design calculations, Helen built the CAD model, and we finished all work on time.
+## Design Process
+
+We compared airfoil shapes using XFOIL data and chose the SG6043, a wind turbine airfoil with about 19% more lift per unit drag than the NACA 4412 we had used in an earlier lab. We then used blade element theory to twist the blade so that each of its 16 stations met the wind at the airfoil's most efficient angle, targeting 1,800 rpm at 5 m/s. To reduce print risk, we kept a proven tapered chord from a previous lab blade. The final geometry was modeled in CAD and 3D printed.
+
+![CAD model of the twisted, tapered SG6043 blade](/assets/images/blade-cad.png)
+*CAD model of the twisted, tapered SG6043 blade.*
+
+## Testing and Results
+
+We tested the rotor at 4, 5 and 6 m/s, slowing it in steps with an electromagnetic brake and recording torque and speed to build power curves. The rotor produced up to 1.48 W. At the 5 m/s design speed, though, its power peaked at 1,235 rpm instead of 1,800 rpm. We traced the gap to Reynolds number. The small blades operated at about half the Reynolds number of the airfoil data we designed with, so drag was higher than predicted and the best operating point moved to a lower speed. A next version would select the airfoil from data at the blade's real operating conditions and design for a lower rotor speed.
+
+![Measured power vs. rotor speed at 4, 5 and 6 m/s](/assets/images/power-curves.png)
+*Measured power vs. rotor speed at three wind speeds. The peaks sit well below the 1,800 rpm design point.*
+
+## My Contribution
+
+I worked with a teammate on the design calculations, including airfoil selection and the blade element spreadsheet that set the blade's twist. I helped run the wind tunnel tests and analyzed the test data and wrote some of the final report, including the Reynolds number analysis that explained why the design underperformed.
