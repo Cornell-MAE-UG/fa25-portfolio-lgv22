@@ -1,7 +1,7 @@
 ---
 layout: project
 title: Wind Turbine Blade Design
-description: Designed, 3D printed and wind tunnel tested blades for a small wind turbine (MAE 4272, Cornell, Fall 2026).
+description: Designed, 3D printed and wind tunnel tested blades for a small wind turbine (MAE 4272, Cornell, Fall 2026). 
 ---
 
 ## Project Overview
